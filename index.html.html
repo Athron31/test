@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora Bijoux - Fidélité</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#d4a574">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='[w3.org](http://www.w3.org/2000/svg)' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #d4a574;
+            --primary-dark: #b8956a;
+            --secondary: #2c2c2c;
+            --background: #faf8f5;
+            --card: #ffffff;
+            --text: #333333;
+            --text-light: #666666;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 0.25rem;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            background: var(--card);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav button {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav button.active {
+            color: var(--primary-dark);
+            border-bottom-color: var(--primary);
+            font-weight: 600;
+        }
+
+        nav button:hover {
+            background: rgba(212, 165, 116, 0.1);
+        }
+
+        /* Main content */
+        main {
+            padding: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        /* Client list */
+        .client-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background: var(--card);
+            border-radius: 10px;
+            margin-bottom: 0.75rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .client-item:hover {
+            transform: translateX(5px);
+        }
+
+        .client-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 1rem;
+        }
+
+        .client-info {
+            flex: 1;
+        }
+
+        .client-info h3 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .client-info p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .client-points {
+            text-align: right;
+        }
+
+        .client-points .points {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-dark);
+        }
+
+        .client-points .label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        /* Search */
+        .search-box {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .search-box input {
+            padding-left: 2.5rem;
+        }
+
+        .search-box::before {
+            content: "🔍";
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* Points display */
+        .points-display {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 15px;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .points-display .current-points {
+            font-size: 3.5rem;
+            font-weight: bold;
+        }
+
+        .points-display .points-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .points-display .total-spent {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 0.5rem;
+        }
+
+        /* Rewards */
+        .reward-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background: #f9f9f9;
+            border-radius: 10px;
+            margin-bottom: 0.75rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .reward-item.locked {
+            opacity: 0.6;
+            border-left-color: #ccc;
+        }
+
+        .reward-item.claimed {
+            background: #e8f5e9;
+            border-left-color: var(--success);
+        }
+
+        .reward-icon {
+            font-size: 2rem;
+            margin-right: 1rem;
+        }
+
+        .reward-info {
+            flex: 1;
+        }
+
+        .reward-info h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .reward-info p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .reward-points {
+            font-weight: bold;
+            color: var(--primary-dark);
+        }
+
+        /* Quick actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .quick-action {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .quick-action:hover {
+            transform: translateY(-3px);
+        }
+
+        .quick-action .icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .quick-action .label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-dark);
+        }
+
+        .stat-card .label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--card);
+            border-radius: 15px;
+            width: 100%;
+            max-width: 400px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 1.2rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        /* Amount input */
+        .amount-input {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .amount-input input {
+            flex: 1;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+
+        .amount-input .currency {
+            font-size: 1.5rem;
+            color: var(--text-light);
+        }
+
+        /* Toast notifications */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--secondary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            z-index: 2000;
+            transition: transform 0.3s;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.success {
+            background: var(--success);
+        }
+
+        .toast.error {
+            background: var(--danger);
+        }
+
+        /* History */
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .history-item .date {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .history-item .amount {
+            font-weight: 500;
+        }
+
+        .history-item .points-earned {
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .history-item .points-spent {
+            color: var(--danger);
+            font-weight: bold;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-light);
+        }
+
+        .empty-state .icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Tier badges */
+        .tier-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+
+        .tier-bronze { background: #cd7f32; color: white; }
+        .tier-silver { background: #c0c0c0; color: #333; }
+        .tier-gold { background: #ffd700; color: #333; }
+        .tier-diamond { background: linear-gradient(135deg, #b9f2ff, #89cff0); color: #333; }
+
+        /* Progress bar */
+        .progress-container {
+            margin-top: 1rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: white;
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 400px) {
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>✨ AURORA BIJOUX ✨</h1>
+        <p>Programme de Fidélité</p>
+    </header>
+
+    <nav>
+        <button class="active" data-section="home">🏠 Accueil</button>
+        <button data-section="clients">👥 Clients</button>
+        <button data-section="rewards">🎁 Paliers</button>
+        <button data-section="stats">📊 Stats</button>
+    </nav>
+
+    <main>
+        <!-- Section Accueil -->
+        <div id="home" class="section active">
+            <div class="quick-actions">
+                <div class="quick-action" onclick="showNewClientModal()">
+                    <div class="icon">➕</div>
+                    <div class="label">Nouveau client</div>
+                </div>
+                <div class="quick-action" onclick="showQuickSaleModal()">
+                    <div class="icon">💳</div>
+                    <div class="label">Enregistrer vente</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📋 Dernières transactions</h2>
+                <div id="recent-transactions"></div>
+            </div>
+        </div>
+
+        <!-- Section Clients -->
+        <div id="clients" class="section">
+            <div class="search-box">
+                <input type="text" id="search-client" placeholder="Rechercher un client..." oninput="filterClients()">
+            </div>
+            <div id="clients-list"></div>
+        </div>
+
+        <!-- Section Paliers/Récompenses -->
+        <div id="rewards" class="section">
+            <div class="card">
+                <h2>🏆 Paliers de fidélité</h2>
+                <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 1rem;">
+                    1€ dépensé = 1 point de fidélité
+                </p>
+                <div id="rewards-list"></div>
+            </div>
+        </div>
+
+        <!-- Section Stats -->
+        <div id="stats" class="section">
+            <div class="stats-grid" id="stats-grid"></div>
+            
+            <div class="card" style="margin-top: 1rem;">
+                <h2>🔧 Gestion</h2>
+                <button class="btn btn-secondary" style="width: 100%; margin-bottom: 0.5rem;" onclick="exportData()">
+                    📤 Exporter les données
+                </button>
+                <button class="btn btn-secondary" style="width: 100%; margin-bottom: 0.5rem;" onclick="document.getElementById('import-file').click()">
+                    📥 Importer des données
+                </button>
+                <input type="file" id="import-file" accept=".json" style="display: none;" onchange="importData(event)">
+                <button class="btn btn-danger" style="width: 100%;" onclick="confirmReset()">
+                    🗑️ Réinitialiser tout
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Nouveau Client -->
+    <div class="modal-overlay" id="modal-new-client">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>➕ Nouveau client</h2>
+                <button class="modal-close" onclick="closeModal('modal-new-client')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-new-client" onsubmit="createClient(event)">
+                    <div class="form-group">
+                        <label>Prénom *</label>
+                        <input type="text" id="new-firstname" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nom *</label>
+                        <input type="text" id="new-lastname" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Téléphone</label>
+                        <input type="tel" id="new-phone">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="new-email">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Créer le compte</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Vente Rapide -->
+    <div class="modal-overlay" id="modal-quick-sale">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>💳 Enregistrer une vente</h2>
+                <button class="modal-close" onclick="closeModal('modal-quick-sale')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Client</label>
+                    <select id="sale-client" required>
+                        <option value="">Sélectionner un client...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Montant de l'achat</label>
+                    <div class="amount-input">
+                        <input type="number" id="sale-amount" min="1" step="0.01" required placeholder="0">
+                        <span class="currency">€</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description (optionnel)</label>
+                    <input type="text" id="sale-description" placeholder="Ex: Boucles d'oreilles dorées">
+                </div>
+                <button class="btn btn-primary" onclick="recordSale()">
+                    Valider (+<span id="points-preview">0</span> points)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Fiche Client -->
+    <div class="modal-overlay" id="modal-client-detail">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="detail-client-name">Client</h2>
+                <button class="modal-close" onclick="closeModal('modal-client-detail')">&times;</button>
+            </div>
+            <div class="modal-body" id="client-detail-content"></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Configuration des paliers de récompenses
+        const REWARDS_CONFIG = [
+            { points: 50, icon: "🎀", name: "Pochette cadeau offerte", description: "Une jolie pochette pour vos bijoux" },
+            { points: 100, icon: "✨", name: "Nettoyant bijoux offert", description: "Produit d'entretien pour vos bijoux" },
+            { points: 200, icon: "💝", name: "10% de réduction", description: "Sur votre prochain achat" },
+            { points: 350, icon: "🎁", name: "Bijou surprise offert", description: "Un bijou d'une valeur de 15€" },
+            { points: 500, icon: "👑", name: "20% de réduction", description: "Sur tout le stand" },
+            { points: 750, icon: "💎", name: "Bijou premium offert", description: "Un bijou d'une valeur de 30€" },
+            { points: 1000, icon: "🌟", name: "Statut VIP", description: "Accès aux nouveautés en avant-première + 25% de réduction permanente" }
+        ];
+
+        // Données
+        let clients = JSON.parse(localStorage.getItem('aurora_clients')) || [];
+        let transactions = JSON.parse(localStorage.getItem('aurora_transactions')) || [];
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAll();
+            setupNavigation();
+            setupSaleAmountPreview();
+        });
+
+        // Navigation
+        function setupNavigation() {
+            document.querySelectorAll('nav button').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const section = btn.dataset.section;
+                    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                    document.getElementById(section).classList.add('active');
+                });
+            });
+        }
+
+        // Aperçu des points
+        function setupSaleAmountPreview() {
+            document.getElementById('sale-amount').addEventListener('input', (e) => {
+                const points = Math.floor(parseFloat(e.target.value) || 0);
+                document.getElementById('points-preview').textContent = points;
+            });
+        }
+
+        // Rendu général
+        function renderAll() {
+            renderClientsList();
+            renderRecentTransactions();
+            renderRewardsList();
+            renderStats();
+            updateClientSelect();
+        }
+
+        // Liste des clients
+        function renderClientsList() {
+            const container = document.getElementById('clients-list');
+            const search = document.getElementById('search-client')?.value.toLowerCase() || '';
+            
+            const filtered = clients.filter(c => 
+                `${c.firstname} ${c.lastname}`.toLowerCase().includes(search) ||
+                c.phone?.includes(search) ||
+                c.email?.toLowerCase().includes(search)
+            );
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">👥</div>
+                        <p>${search ? 'Aucun client trouvé' : 'Aucun client enregistré'}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(client => {
+                const tier = getTier(client.points);
+                return `
+                    <div class="client-item" onclick="showClientDetail('${client.id}')">
+                        <div class="client-avatar">${client.firstname[0]}${client.lastname[0]}</div>
+                        <div class="client-info">
+                            <h3>${client.firstname} ${client.lastname} 
+                                <span class="tier-badge tier-${tier.class}">${tier.name}</span>
+                            </h3>
+                            <p>${client.phone || client.email || 'Pas de contact'}</p>
+                        </div>
+                        <div class="client-points">
+                            <div class="points">${client.points}</div>
+                            <div class="label">points</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterClients() {
+            renderClientsList();
+        }
+
+        // Déterminer le niveau
+        function getTier(points) {
+            if (points >= 750) return { name: '💎 Diamant', class: 'diamond' };
+            if (points >= 350) return { name: '🥇 Or', class: 'gold' };
+            if (points >= 150) return { name: '🥈 Argent', class: 'silver' };
+            return { name: '🥉 Bronze', class: 'bronze' };
+        }
+
+        // Dernières transactions
+        function renderRecentTransactions() {
+            const container = document.getElementById('recent-transactions');
+            const recent = transactions.slice(-10).reverse();
+
+            if (recent.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">📋</div>
+                        <p>Aucune transaction</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = recent.map(t => {
+                const client = clients.find(c => c.id === t.clientId);
+                const clientName = client ? `${client.firstname} ${client.lastname}` : 'Client inconnu';
+                const isReward = t.type === 'reward';
+                
+                return `
+                    <div class="history-item">
+                        <div>
+                            <strong>${clientName}</strong>
+                            <div class="date">${formatDate(t.date)} - ${t.description || (isReward ? 'Récompense' : 'Achat')}</div>
+                        </div>
+                        <div>
+                            ${isReward 
+                                ? `<span class="points-spent">-${t.pointsUsed} pts</span>`
+                                : `<span class="amount">${t.amount}€</span> → <span class="points-earned">+${t.pointsEarned} pts</span>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Liste des paliers
+        function renderRewardsList() {
+            const container = document.getElementById('rewards-list');
+            container.innerHTML = REWARDS_CONFIG.map(reward => `
+                <div class="reward-item">
+                    <div class="reward-icon">${reward.icon}</div>
+                    <div class="reward-info">
+                        <h4>${reward.name}</h4>
+                        <p>${reward.description}</p>
+                    </div>
+                    <div class="reward-points">${reward.points} pts</div>
+                </div>
+            `).join('');
+        }
+
+        // Statistiques
+        function renderStats() {
+            const totalClients = clients.length;
+            const totalPoints = clients.reduce((sum, c) => sum + c.points, 0);
+            const totalSpent = clients.reduce((sum, c) => sum + c.totalSpent, 0);
+            const rewardsGiven = transactions.filter(t => t.type === 'reward').length;
+
+            document.getElementById('stats-grid').innerHTML = `
+                <div class="stat-card">
+                    <div class="value">${totalClients}</div>
+                    <div class="label">Clients</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value">${totalPoints}</div>
+                    <div class="label">Points en circulation</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value">${totalSpent.toFixed(0)}€</div>
+                    <div class="label">Total des ventes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value">${rewardsGiven}</div>
+                    <div class="label">Récompenses données</div>
+                </div>
+            `;
+        }
+
+        // Mise à jour select clients
+        function updateClientSelect() {
+            const select = document.getElementById('sale-client');
+            select.innerHTML = '<option value="">Sélectionner un client...</option>' +
+                clients.map(c => `<option value="${c.id}">${c.firstname} ${c.lastname} (${c.points} pts)</option>`).join('');
+        }
+
+        // Modales
+        function showModal(id) {
+            document.getElementById(id).classList.add('active');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        function showNewClientModal() {
+            document.getElementById('form-new-client').reset();
+            showModal('modal-new-client');
+        }
+
+        function showQuickSaleModal() {
+            updateClientSelect();
+            document.getElementById('sale-amount').value = '';
+            document.getElementById('sale-description').value = '';
+            document.getElementById('points-preview').textContent = '0';
+            showModal('modal-quick-sale');
+        }
+
+        // Créer un client
+        function createClient(e) {
+            e.preventDefault();
+            
+            const client = {
+                id: Date.now().toString(),
+                firstname: document.getElementById('new-firstname').value.trim(),
+                lastname: document.getElementById('new-lastname').value.trim(),
+                phone: document.getElementById('new-phone').value.trim(),
+                email: document.getElementById('new-email').value.trim(),
+                points: 0,
+                totalSpent: 0,
+                createdAt: new Date().toISOString(),
+                claimedRewards: []
+            };
+
+            clients.push(client);
+            saveData();
+            renderAll();
+            closeModal('modal-new-client');
+            showToast(`Client ${client.firstname} créé !`, 'success');
+        }
+
+        // Enregistrer une vente
+        function recordSale() {
+            const clientId = document.getElementById('sale-client').value;
+            const amount = parseFloat(document.getElementById('sale-amount').value);
+            const description = document.getElementById('sale-description').value.trim();
+
+            if (!clientId) {
+                showToast('Sélectionnez un client', 'error');
+                return;
+            }
+
+            if (!amount || amount <= 0) {
+                showToast('Entrez un montant valide', 'error');
+                return;
+            }
+
+            const client = clients.find(c => c.id === clientId);
+            const pointsEarned = Math.floor(amount);
+
+            client.points += pointsEarned;
+            client.totalSpent += amount;
+
+            transactions.push({
+                id: Date.now().toString(),
+                clientId,
+                type: 'purchase',
+                amount,
+                pointsEarned,
+                description,
+                date: new Date().toISOString()
+            });
+
+            saveData();
+            renderAll();
+            closeModal('modal-quick-sale');
+            showToast(`+${pointsEarned} points pour ${client.firstname} !`, 'success');
+
+            // Vérifier les paliers atteints
+            checkNewRewards(client);
+        }
+
+        // Vérifier nouveaux paliers
+        function checkNewRewards(client) {
+            const available = REWARDS_CONFIG.filter(r => 
+                client.points >= r.points && !client.claimedRewards.includes(r.points)
+            );
+            
+            if (available.length > 0) {
+                setTimeout(() => {
+                    showToast(`🎉 ${client.firstname} peut réclamer ${available.length} récompense(s) !`);
+                }, 1500);
+            }
+        }
+
+        // Détail client
+        function showClientDetail(clientId) {
+            const client = clients.find(c => c.id === clientId);
+            if (!client) return;
+
+            const tier = getTier(client.points);
+            const nextTier = REWARDS_CONFIG.find(r => r.points > client.points);
+            const progress = nextTier ? (client.points / nextTier.points) * 100 : 100;
+
+            const availableRewards = REWARDS_CONFIG.filter(r => 
+                client.points >= r.points && !client.claimedRewards.includes(r.points)
+            );
+
+            const clientTransactions = transactions
+                .filter(t => t.clientId === clientId)
+                .slice(-5)
+                .reverse();
+
+            document.getElementById('detail-client-name').innerHTML = 
+                `${client.firstname} ${client.lastname} <span class="tier-badge tier-${tier.class}">${tier.name}</span>`;
+
+            document.getElementById('client-detail-content').innerHTML = `
+                <div class="points-display">
+                    <div class="current-points">${client.points}</div>
+                    <div class="points-label">points de fidélité</div>
+                    <div class="total-spent">Total dépensé : ${client.totalSpent.toFixed(2)}€</div>
+                    ${nextTier ? `
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${progress}%"></div>
+                            </div>
+                            <div class="progress-label">
+                                <span>${client.points} pts</span>
+                                <span>${nextTier.points} pts - ${nextTier.name}</span>
+                            </div>
+                        </div>
+                    ` : '<div style="margin-top: 0.5rem;">🌟 Niveau maximum atteint !</div>'}
+                </div>
+
+                ${availableRewards.length > 0 ? `
+                    <div class="card">
+                        <h2>🎁 Récompenses disponibles</h2>
+                        ${availableRewards.map(r => `
+                            <div class="reward-item" style="cursor: pointer;" onclick="claimReward('${clientId}', ${r.points})">
+                                <div class="reward-icon">${r.icon}</div>
+                                <div class="reward-info">
+                                    <h4>${r.name}</h4>
+                                    <p>${r.description}</p>
+                                </div>
+                                <button class="btn btn-success btn-small">Donner</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : ''}
+
+                <div class="card">
+                    <h2>📞 Contact</h2>
+                    <p><strong>Téléphone :</strong> ${client.phone || 'Non renseigné'}</p>
+                    <p><strong>Email :</strong> ${client.email || 'Non renseigné'}</p>
+                    <p><strong>Client depuis :</strong> ${formatDate(client.createdAt)}</p>
+                </div>
+
+                <div class="card">
+                    <h2>📋 Derniers achats</h2>
+                    ${clientTransactions.length > 0 ? clientTransactions.map(t => `
+                        <div class="history-item">
+                            <div>
+                                <div class="date">${formatDate(t.date)}</div>
+                                <div>${t.description || (t.type === 'reward' ? 'Récompense réclamée' : 'Achat')}</div>
+                            </div>
+                            <div>
+                                ${t.type === 'reward' 
+                                    ? `<span class="points-spent">Récompense</span>`
+                                    : `${t.amount}€ → <span class="points-earned">+${t.pointsEarned} pts</span>`
+                                }
+                            </div>
+                        </div>
+                    `).join('') : '<p style="color: var(--text-light);">Aucun historique</p>'}
+                </div>
+
+                <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                    <button class="btn btn-primary" style="flex: 1;" onclick="closeModal('modal-client-detail'); showQuickSaleModal(); document.getElementById('sale-client').value='${clientId}';">
+                        💳 Nouvelle vente
+                    </button>
+                    <button class="btn btn-danger" onclick="deleteClient('${clientId}')">
+                        🗑️
+                    </button>
+                </div>
+            `;
+
+            showModal('modal-client-detail');
+        }
+
+        // Réclamer une récompense
+        function claimReward(clientId, rewardPoints) {
+            const client = clients.find(c => c.id === clientId);
+            const reward = REWARDS_CONFIG.find(r => r.points === rewardPoints);
+            
+            if (!client || !reward) return;
+
+            if (confirm(`Confirmer la récompense "${reward.name}" pour ${client.firstname} ?`)) {
+                client.claimedRewards.push(rewardPoints);
+                
+                transactions.push({
+                    id: Date.now().toString(),
+                    clientId,
+                    type: 'reward',
+                    pointsUsed: rewardPoints,
+                    description: reward.name,
+                    date: new Date().toISOString()
+                });
+
+                saveData();
+                showClientDetail(clientId);
+                showToast(`Récompense donnée à ${client.firstname} !`, 'success');
+            }
+        }
+
+        // Supprimer un client
+        function deleteClient(clientId) {
+            if (confirm('Supprimer ce client et tout son historique ?')) {
+                clients = clients.filter(c => c.id !== clientId);
+                transactions = transactions.filter(t => t.clientId !== clientId);
+                saveData();
+                renderAll();
+                closeModal('modal-client-detail');
+                showToast('Client supprimé', 'success');
+            }
+        }
+
+        // Sauvegarde
+        function saveData() {
+            localStorage.setItem('aurora_clients', JSON.stringify(clients));
+            localStorage.setItem('aurora_transactions', JSON.stringify(transactions));
+        }
+
+        // Export
+        function exportData() {
+            const data = {
+                clients,
+                transactions,
+                exportedAt: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `aurora-bijoux-backup-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Données exportées !', 'success');
+        }
+
+        // Import
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data.clients && data.transactions) {
+                        if (confirm(`Importer ${data.clients.length} clients et ${data.transactions.length} transactions ? Les données actuelles seront écrasées.`)) {
+                            clients = data.clients;
+                            transactions = data.transactions;
+                            saveData();
+                            renderAll();
+                            showToast('Données importées !', 'success');
+                        }
+                    } else {
+                        showToast('Fichier invalide', 'error');
+                    }
+                } catch {
+                    showToast('Erreur de lecture', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // Reset
+        function confirmReset() {
+            if (confirm('ATTENTION : Supprimer TOUTES les données ? Cette action est irréversible !')) {
+                if (confirm('Êtes-vous vraiment sûr ?')) {
+                    clients = [];
+                    transactions = [];
+                    saveData();
+                    renderAll();
+                    showToast('Données réinitialisées', 'success');
+                }
+            }
+        }
+
+        // Formatage date
+        function formatDate(dateStr) {
+            const d = new Date(dateStr);
+            return d.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        }
+
+        // Toast
+        function showToast(message, type = '') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast show ' + type;
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Service Worker pour PWA
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').catch(() => {});
+        }
+    </script>
+</body>
+</html>
